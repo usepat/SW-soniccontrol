@@ -1,6 +1,7 @@
 import abc
 from enum import Enum
-from typing import Any, Dict, Self, Tuple, Type
+from typing import Any, Dict, Tuple, Type
+from typing_extensions import Self
 
 import attrs
 
