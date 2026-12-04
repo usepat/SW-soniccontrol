@@ -312,6 +312,7 @@ class _UIStringsEN:
     ERROR_MSG_CONNECTION_ALREADY_OPEN: Final[str] = "There is already a connection open for this serial port, do you want to close it?"
     DOWNLOAD: Final[str] = "Download"
     UPDATE_LABEL: Final[str] = "Update"
+    SNR: Final[str] = "SNR:"
     
 
 ui_labels: Final[_UIStringsEN] = _UIStringsEN()
