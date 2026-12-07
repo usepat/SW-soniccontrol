@@ -146,7 +146,7 @@ def start_gui(remote_server_url: str | None):
     loop.set_exception_handler(global_exception_handler)
     asyncio.set_event_loop(loop)
 
-    async_mainloop(root)
+    async_mainloop(root, loop)
 
 soniccontrol_logger.info("Python: %s", sys.version)
 soniccontrol_logger.info("Platform: %s", sys.platform)
