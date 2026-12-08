@@ -20,7 +20,8 @@ import subprocess
 import sys
 import os
 import click
-from typing import Optional
+import tkinter as tk
+from typing import Optional, cast
 from ttkbootstrap.utility import enable_high_dpi_awareness
 from async_tkinter_loop import async_mainloop
 from soniccontrol_gui.views.core.connection_window import ConnectionWindow
@@ -123,7 +124,7 @@ def start_gui(remote_server_url: str | None):
     main_window = ConnectionWindow(
         simulation_exe_path=get_simulation_exe()
     )
-    root = main_window.view
+    root = cast(tk.Tk, main_window.view)
     configure_tk_input_methods(root)
     for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):  # Win/mac + X11
         root.unbind_class("TCombobox", seq)
@@ -145,6 +146,7 @@ def start_gui(remote_server_url: str | None):
     
     loop.set_exception_handler(global_exception_handler)
     asyncio.set_event_loop(loop)
+    loop.create_task(main_window.wait_finished_loading()) 
 
     async_mainloop(root, loop)
 
