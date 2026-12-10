@@ -228,7 +228,7 @@ class AnswerValidator:
         """
 
         #logging.info("Searching: %s", data)
-        result: Optional[re.Match] = self._compiled_pattern.search(data)
+        result: Optional[re.Match] = self._compiled_pattern.match(data)
         if result is None:
             return Answer(data, ValidationStatus.NOT_VALID)
 

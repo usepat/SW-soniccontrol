@@ -317,6 +317,7 @@ class _UIStringsEN:
     UPDATE_LABEL: Final[str] = "Update"
     VARIABLES: Final[str] = "Variables"
     ACTIONS: Final[str] = "Actions"
+    SNR: Final[str] = "SNR:"
     
 
 ui_labels: Final[_UIStringsEN] = _UIStringsEN()

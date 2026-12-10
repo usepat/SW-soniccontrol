@@ -2,7 +2,9 @@
 name = "soniccontrol"
 description = "Lightweight GUI for controlling a sonicamp"
 readme = { file = "README.md", content-type = "text/markdown" }
-requires-python = ">=3.10"
+# incremented python version 3.10 to 3.11 because async-tkinter-loop 0.10.5
+# contains a fix we need and works only for >= 3.11
+requires-python = ">=3.11" 
 license = {text = "GNU GPLv3 License"}
 authors = [
     {name="Ilja Golovanov", email="ilja.golovanov@usepat.com"},
