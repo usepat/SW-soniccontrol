@@ -11,9 +11,9 @@ if TYPE_CHECKING:
     from soniccontrol.sonic_device import SonicDevice
 
 
-DEFAULT_TEST_SETUP_DEBUG_INDEX = 10
-DEFAULT_PROCEDURE_SETUP_DEBUG_INDEX = 11
-RESET_AT1_CONFIG_DEBUG_INDEX = 12
+DEFAULT_TEST_SETUP_DEBUG_INDEX = 9
+DEFAULT_PROCEDURE_SETUP_DEBUG_INDEX = 10
+RESET_AT1_CONFIG_DEBUG_INDEX = 11
 
 
 def _supports_debug_test(device: SonicDevice) -> bool:
@@ -96,6 +96,15 @@ async def apply_default_test_setup_over_remote_controller(
 
     for command, allow_fail in _manual_setup_commands(device_type):
         await controller.send_command(command, raise_exception=not allow_fail)
+
+
+async def persist_test_log_level(controller: RemoteController) -> None:
+    set_level = commands.SetLogLevel("global", Loglevel.ERROR)
+    if controller.device.has_command(set_level):
+        await controller.send_command(set_level, raise_exception=True)
+        save_levels = commands.SaveLogLevels()
+        if controller.device.has_command(save_levels):
+            await controller.send_command(save_levels, raise_exception=True)
 
 
 async def reset_remote_controller_test_state(remote_controller: RemoteController) -> None:
