@@ -29,7 +29,7 @@ from soniccontrol.app_config import APP_CONFIG, AppConfig, System, PLATFORM, get
 from soniccontrol_gui.constants import files
 from soniccontrol_gui.resources import resources
 from importlib import resources as rs
-from soniccontrol_gui.plugins.device_window_plugin import register_device_window_plugins
+from soniccontrol_gui.plugins.device_plugin import register_device_window_plugins
 from soniccontrol_gui.utils.widget_registry import WidgetRegistry
 
 # create directories if missing

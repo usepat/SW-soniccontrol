@@ -12,7 +12,7 @@ from soniccontrol.data_capturing.device_performance.performance_monitor import P
 from soniccontrol.plugin_discovery import register_protocol_plugins
 from soniccontrol.sonic_device import SonicDevice
 from soniccontrol_gui.constants import ui_labels
-from soniccontrol_gui.plugins.device_window_plugin import register_device_window_plugins
+from soniccontrol_gui.plugins.device_plugin import register_device_window_plugins
 from soniccontrol_gui.utils.image_loader import ImageLoader
 from soniccontrol_gui.utils.widget_registry import WidgetRegistry
 from soniccontrol_gui.views.core.connection_window import ConnectionWindow
