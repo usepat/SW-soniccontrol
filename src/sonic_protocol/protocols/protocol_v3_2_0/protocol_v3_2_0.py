@@ -9,7 +9,8 @@ from .commands.commands import (
     PluginVarType, get_plugin_action_info, get_num_plugins, get_plugin_bool_var, get_plugin_float_var,
     get_plugin_info, get_plugin_str_var, get_plugin_uint_var,
     get_plugin_var_info, set_plugin_bool_var, set_plugin_float_var, 
-    set_plugin_uint_var, do_plugin_action, enable_plugin, run_proc
+    set_plugin_uint_var, do_plugin_action, enable_plugin, run_proc, 
+    get_memory_region_info
 )
 
 # Import latest protocol
@@ -35,7 +36,6 @@ class Protocol_v3_2_0(ProtocolList):
 
     @property
     def version(self) -> Version:
-        # TODO determine the next version we need
         return Version(3, 2, 0)
     
     @property
@@ -66,7 +66,9 @@ class Protocol_v3_2_0(ProtocolList):
         return self._previous_protocol.supports_device_type(device_type)
 
     def _get_command_contracts_for(self, protocol_type: ProtocolType) -> Dict[ICommandCode, CommandContract]:
-        command_contract_list: List[CommandContract] = []
+        command_contract_list: List[CommandContract] = [
+            get_memory_region_info
+        ]
 
         if protocol_type.device_type in [DeviceType.DESCALE, DeviceType.MVP_WORKER, DeviceType.POSTMAN]:
             command_contract_list.extend([
