@@ -214,7 +214,7 @@ class DeviceWindowManager:
         if device_type != DeviceType.UNKNOWN:
             logger.info("Created device successfully, open device window")
 
-            device_plugin = next((plugin for plugin in DeviceWindowPluginRegistry.get_plugins() if plugin.device_type == device_type), None)
+            device_plugin = next((plugin for plugin in DevicePluginRegistry.get_plugins() if plugin.device_type == device_type), None)
             assert device_plugin is not None, f"No plugin found for the device type {device_type.name}"
 
             device_window = device_plugin.window_factory(sonicamp, self._root, connection.connection_name, is_legacy_device=is_legacy_device)
